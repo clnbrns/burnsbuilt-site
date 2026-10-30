@@ -1,7 +1,7 @@
 /**
  * BurnsBuilt — MSM "Ask the Tournament" assistant
  * ==================================================================
- * Floating chat widget on /msm-summer-2026-dfw/ posts questions here.
+ * Floating chat widget on the MSM tournament page posts questions here.
  * Loads tournament context (teams, FAQ, venue, dates) and asks Gemini
  * to answer in 2–4 friendly sentences.
  *
@@ -19,19 +19,19 @@ const GEMINI_MODEL = "gemini-2.5-flash";
 
 // ---- Tournament context (kept inline so we don't need filesystem reads) ----
 const TOURNAMENT_CONTEXT = `
-TOURNAMENT: Middle School Matchup — DFW West, Summer 2026
-DATES: Tuesday & Wednesday, June 9–10, 2026
-SPORT: Baseball
-VENUE: Parks at Texas Star, 1501 S Pipeline Rd, Euless, TX 76040
-DIVISIONS: 12U, 13U, 14U
-SCHEDULE: Live brackets and game times are at https://baseball.exposureevents.com/268807/msm-dfw-west — embedded on the tournament page.
-PHOTOS: Free action photos in the gallery on the tournament page (no login). Geis Photography offers paid posed sessions on-site both days at https://www.geisphoto.com/.
-ALERTS: Weather/field changes show in a banner at the top of the tournament page; SMS opt-in available.
-COOLERS: Outside food and coolers are typically allowed at Parks at Texas Star.
-PARKING: On-site at the venue. Use Apple Maps / Google Maps / Waze links on the page for live traffic.
+TOURNAMENT: Middle School Matchup — DFW West, Fall 2026
+DATES: Saturday & Sunday, December 5–6, 2026
+SPORT: Baseball (6th, 7th and 8th grade; teams are built by school and grade)
+VENUES: Generations Park at Boys Ranch (Bedford, TX) and PDC. Both have turf infields. Park assignments post with the schedule.
+REGISTRATION: Closes Monday, November 2, 2026. Rosters are built after that and there are no late adds. Sign up at https://middleschoolmatchup.com/dfwwest/baseball/
+SCHEDULE: Posts after registration closes. Game times and park assignments will appear in the Schedule section of the tournament page. Do not guess at times.
+FORMAT: Pool play, then Gold, Silver and Bronze championship brackets. Every team is guaranteed multiple games.
+PHOTOS: Free action photos in the gallery on the tournament page (no login).
+ALERTS: Weather/field changes show in a banner at the top of the tournament page.
+COOLERS / PARKING: Rules for each park will be confirmed and posted before the tournament. Do not guess.
+WEATHER: First weekend of December usually runs in the 60s during the day and high 40s at night. Dress in layers.
 DIRECTOR CONTACT: SMS only (no calls). Tap the red "Help" button on the tournament page.
-NEARBY: Coffee, lunch, gas, and urgent care all within ~10 minutes — links on the page.
-SPONSORS: Bearcat Turf, BurnsBuilt.
+SPONSORS: Bearcat Turf, Aledo Barbershop.
 `.trim();
 
 const SYSTEM_PROMPT = `You are the friendly assistant for the Middle School Matchup baseball tournament. You answer parent questions about logistics, schedule, photos, conduct, and venue.

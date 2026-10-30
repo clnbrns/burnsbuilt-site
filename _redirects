@@ -55,24 +55,30 @@
 /qbr/aledo-10u  /qbr/aledo-10u-spring-2026/  301
 /aledo-qbr      /qbr/aledo-10u-spring-2026/  301
 
-# MSM Summer 2026 — DFW West tournament page
+# MSM DFW West tournament page — Fall 2026 is live at the root; Summer 2026 is archived at /summer-2026/
 # --- Subdomain msm.burnsbuilt.co serves the MSM page ---
-# Pass function calls through unchanged (don't rewrite to /msm-summer-2026-dfw/.netlify/...)
+# Pass function calls through unchanged (don't rewrite to /msm-fall-2026-dfw/.netlify/...)
 https://msm.burnsbuilt.co/.netlify/*   /.netlify/:splat                       200!
 # Pass site-root assets through (apple-touch-icon, manifest, favicon)
 https://msm.burnsbuilt.co/apple-touch-icon.png   /apple-touch-icon.png        200!
 https://msm.burnsbuilt.co/site.webmanifest       /site.webmanifest            200!
 https://msm.burnsbuilt.co/favicon.svg            /favicon.svg                 200!
-# Everything else on the subdomain → MSM page
-https://msm.burnsbuilt.co/*            /msm-summer-2026-dfw/:splat            200!
+# Summer 2026 archive (page, photo gallery, uniforms, recaps)
+https://msm.burnsbuilt.co/summer-2026        https://msm.burnsbuilt.co/summer-2026/   301!
+https://msm.burnsbuilt.co/summer-2026/*      /msm-summer-2026-dfw/:splat              200!
+# Everything else on the subdomain → Fall 2026 page
+https://msm.burnsbuilt.co/*            /msm-fall-2026-dfw/:splat              200!
 
 # Legacy aliases on burnsbuilt.co → redirect to the subdomain
 /msm                  https://msm.burnsbuilt.co/   301!
 /msm-dfw              https://msm.burnsbuilt.co/   301!
 /msm2026              https://msm.burnsbuilt.co/   301!
-/msm-summer-2026      https://msm.burnsbuilt.co/   301!
-/msm-summer-2026-dfw  https://msm.burnsbuilt.co/   301!
-/msm-summer-2026-dfw/* https://msm.burnsbuilt.co/:splat 301!
+/msm-fall-2026       https://msm.burnsbuilt.co/   301!
+/msm-fall-2026-dfw   https://msm.burnsbuilt.co/   301!
+/msm-fall-2026-dfw/* https://msm.burnsbuilt.co/:splat 301!
+/msm-summer-2026      https://msm.burnsbuilt.co/summer-2026/   301!
+/msm-summer-2026-dfw  https://msm.burnsbuilt.co/summer-2026/   301!
+/msm-summer-2026-dfw/* https://msm.burnsbuilt.co/summer-2026/:splat 301!
 
 # Note: Rockin' L Holiday Lighting (rockinlholidaylighting.com) is its own
 # independent Netlify site — base directory clients/rockin-l-holiday-lighting-2gqi,

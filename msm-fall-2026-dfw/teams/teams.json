@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "tournament": "MSM Fall 2026 — DFW West",
+  "_notes": "Teams render in division-grouped sections. Add divisions after registration closes Nov 2 and rosters are built. Teams without a gameChanger link render as a non-clickable card.",
+  "divisions": []
+}
