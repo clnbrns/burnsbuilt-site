@@ -15,6 +15,7 @@
  */
 import nodemailer from "nodemailer";
 import { rateLimit, rateLimitResponse } from "./_rate-limit.js";
+import { spamReason } from "./_spam-check.js";
 
 const DEFAULT_TO = "colinmburns@gmail.com,carsonharlowburns@gmail.com";
 
@@ -78,6 +79,14 @@ export const handler = async (event) => {
 
   // Honeypot — bots fill this, humans don't see it
   if (fields["bot-field"]) {
+    return redirect("/thanks.html");
+  }
+
+  // Invisible spam checks (JS token, fill time, content). Drop quietly so
+  // bots don't learn what tripped them; log so we can spot false positives.
+  const reason = spamReason(fields);
+  if (reason) {
+    console.log(`contact-submit: blocked as spam (${reason}) email=${fields.email || "-"}`);
     return redirect("/thanks.html");
   }
 

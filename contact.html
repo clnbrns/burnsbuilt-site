@@ -149,6 +149,9 @@
             <p style="display:none;">
               <label>Don't fill this out: <input name="bot-field" /></label>
             </p>
+            <!-- Spam check: js/main.js fills these. See netlify/functions/_spam-check.js -->
+            <input type="hidden" name="ts" value="" />
+            <input type="hidden" name="form-token" value="" />
 
             <h2 style="margin-bottom: 0.25rem;">Send us a note</h2>
             <p style="color: var(--color-text-muted); margin-bottom: 1.25rem;">We read every one.</p>

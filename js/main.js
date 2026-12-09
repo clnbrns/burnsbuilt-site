@@ -35,6 +35,13 @@
 
   const statusEl = form.querySelector('.form-status');
 
+  // Spam check fields (see netlify/functions/_spam-check.js). Keep
+  // formToken() in sync with the server copy.
+  function formToken(ts) { return ((Number(ts) * 31) % 1000003).toString(36); }
+  const tsField = form.querySelector('input[name="ts"]');
+  const tokenField = form.querySelector('input[name="form-token"]');
+  if (tsField) tsField.value = String(Date.now());
+
   function setInvalid(field, invalid) {
     field.classList.toggle('is-invalid', invalid);
   }
@@ -71,6 +78,8 @@
       if (firstInvalid) firstInvalid.focus();
       return;
     }
+
+    if (tsField && tokenField) tokenField.value = formToken(tsField.value);
 
     // Fire a GA4 conversion event for the lead. gtag is loaded async in <head>;
     // guarded in case an ad blocker or offline state nukes it.
