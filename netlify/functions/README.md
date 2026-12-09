@@ -40,7 +40,7 @@ and add:
 | `TWILIO_ACCOUNT_SID`    | Required | Twilio dashboard → Account Info                                 |
 | `TWILIO_AUTH_TOKEN`     | Required | Twilio dashboard → Account Info                                 |
 | `TWILIO_FROM_NUMBER`    | Required | Twilio-issued SMS number, e.g. `+12055551234`                   |
-| `COLIN_MOBILE`          | Required | Where the SMS alert goes, e.g. `+16829999240`                   |
+| `COLIN_MOBILE`          | Required | Where the SMS alert goes, e.g. `+15555550123`                   |
 | `RESEND_API_KEY`        | Optional | From [resend.com](https://resend.com) (free tier: 3000/mo)      |
 | `RESEND_FROM_EMAIL`     | Optional | Verified Resend sender, e.g. `leads@burnsbuilt.co`              |
 | `RESEND_TO_EMAIL`       | Optional | Where the email goes, e.g. `colinmburns@gmail.com`              |

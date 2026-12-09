@@ -68,7 +68,6 @@ Run by Colin Burns (sales, ops, project lead) and Carson Burns (development). Ba
 ## Optional
 
 - [Sitemap (XML)](https://burnsbuilt.co/sitemap.xml) — full URL list, 30 pages
-- Phone: (682) 999-9240
 - Location: Aledo, Texas — 12 minutes west of downtown Fort Worth
 - Founded: 2026
 

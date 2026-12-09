@@ -15,7 +15,7 @@
  *   TWILIO_ACCOUNT_SID
  *   TWILIO_AUTH_TOKEN
  *   TWILIO_FROM_NUMBER   — e.g. "+12055551234" (Twilio-issued SMS number)
- *   COLIN_MOBILE         — e.g. "+16829999240" (where the alert SMS goes)
+ *   COLIN_MOBILE         — e.g. "+15555550123" (where the alert SMS goes)
  *
  * Optional env vars (richer email channel):
  *   RESEND_API_KEY       — from resend.com (free tier: 3000/mo)
